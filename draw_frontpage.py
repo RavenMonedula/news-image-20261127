@@ -248,76 +248,203 @@ def art_kushner(d, x, y):
 
 HERO_ART = [art_hormuz, art_houthi, art_kushner]
 
-# ---- medium icon strips, 232x32, fresh mini scenes ----
+# ---- medium scenes, 232x56, flat illustrations like the top-5 refs ----
+
+def stag(d, x, y, text, fill=PAL["red"]):
+    w = d.textlength(text, font=CAP) + 12
+    d.rectangle([x, y, x + w, y + 14], fill=fill)
+    d.text((x + 6, y + 2), text, font=CAP, fill=WHITE)
+
 
 def strip(d, x, y, kind, accent):
-    d.rectangle([x, y, x + 232, y + 32], fill=accent[0])
+    # accent is kept for the caller; each scene picks its own palette
     if kind == "trefoil":
-        cx, cy = x + 116, y + 16
-        for ang in (90, 210, 330):
-            rad = math.radians(ang)
-            d.ellipse([cx + 8 * math.cos(rad) - 5,
-                       cy + 8 * math.sin(rad) - 5,
-                       cx + 8 * math.cos(rad) + 5,
-                       cy + 8 * math.sin(rad) + 5], fill=(255, 204, 0))
-        d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=(255, 204, 0))
+        d.rectangle([x, y, x + 232, y + 56], fill=(28, 32, 46))
+        for sx, sy in ((18, 10), (52, 6), (96, 12), (150, 8), (200, 10),
+                       (222, 6)):
+            d.ellipse([x + sx, y + sy, x + sx + 2, y + sy + 2],
+                      fill=(220, 220, 220))
+        d.polygon([(x, y + 56), (x, y + 44), (x + 70, y + 38),
+                   (x + 130, y + 46), (x + 232, y + 40), (x + 232, y + 56)],
+                  fill=(40, 48, 36))
+        d.line([x + 58, y + 48, x + 150, y + 12], fill=(180, 180, 180),
+               width=7)
+        d.polygon([(x + 150, y + 12), (x + 168, y + 6), (x + 162, y + 20)],
+                  fill=(220, 220, 220))
+        d.polygon([(x + 58, y + 48), (x + 74, y + 52), (x + 66, y + 40)],
+                  fill=(150, 150, 150))
+        d.polygon([(x + 52, y + 50), (x + 62, y + 56), (x + 44, y + 56)],
+                  fill=(255, 150, 0))
+        d.line([x + 62, y + 48, x + 48, y + 56], fill=(120, 120, 120),
+               width=3)
+        d.line([x + 62, y + 48, x + 78, y + 56], fill=(120, 120, 120),
+               width=3)
     elif kind == "stars":
-        cx, cy = x + 116, y + 16
+        d.rectangle([x, y, x + 232, y + 56], fill=(18, 44, 92))
+        cx, cy = x + 56, y + 28
         for k in range(12):
             rad = math.radians(360 * k / 12 - 90)
-            d.ellipse([cx + 11 * math.cos(rad) - 1,
-                       cy + 11 * math.sin(rad) - 1,
-                       cx + 11 * math.cos(rad) + 1,
-                       cy + 11 * math.sin(rad) + 1], fill=(255, 204, 0))
+            d.ellipse([cx + 18 * math.cos(rad) - 2,
+                       cy + 18 * math.sin(rad) - 2,
+                       cx + 18 * math.cos(rad) + 2,
+                       cy + 18 * math.sin(rad) + 2], fill=(255, 204, 0))
+        d.rectangle([x + 120, y + 16, x + 222, y + 56],
+                    fill=(200, 200, 200))
+        d.polygon([(x + 112, y + 16), (x + 230, y + 16), (x + 171, y + 4)],
+                  fill=(220, 220, 220))
+        for bx in (132, 152, 172, 192, 212):
+            d.rectangle([x + bx - 3, y + 22, x + bx + 3, y + 50],
+                        fill=(120, 120, 120))
+        d.rectangle([x + 120, y + 50, x + 222, y + 56], fill=(90, 90, 90))
+        d.ellipse([x + 196, y + 2, x + 224, y + 30], fill=(255, 204, 0))
+        d.text((x + 203, y + 8), "€",
+               font=load("DejaVuSerif-Bold.ttf", 18), fill=(0, 0, 0))
     elif kind == "chip":
-        d.rectangle([x + 102, y + 8, x + 130, y + 24], fill=WHITE)
-        d.rectangle([x + 110, y + 13, x + 122, y + 19], fill=(0, 110, 70))
+        d.rectangle([x, y, x + 232, y + 56], fill=(0, 70, 50))
+        d.line([x + 8, y + 12, x + 60, y + 12, x + 60, y + 28],
+               fill=(255, 204, 0), width=2)
+        d.line([x + 8, y + 44, x + 40, y + 44, x + 40, y + 30],
+               fill=(255, 204, 0), width=2)
+        d.rectangle([x + 84, y + 10, x + 148, y + 46], fill=(20, 20, 20))
+        d.rectangle([x + 96, y + 18, x + 136, y + 38], fill=(0, 110, 70))
+        for px in range(90, 144, 9):
+            d.line([x + px, y + 6, x + px, y + 10], fill=(255, 204, 0),
+                   width=2)
+            d.line([x + px, y + 46, x + px, y + 50], fill=(255, 204, 0),
+                   width=2)
+        for py in range(16, 44, 9):
+            d.line([x + 80, y + py, x + 84, y + py], fill=(255, 204, 0),
+                   width=2)
+            d.line([x + 148, y + py, x + 152, y + py], fill=(255, 204, 0),
+                   width=2)
+        d.rectangle([x + 168, y + 20, x + 196, y + 48], fill=(40, 40, 40))
+        d.rectangle([x + 200, y + 28, x + 224, y + 48], fill=(60, 60, 60))
     elif kind == "mine":
-        d.line([x + 108, y + 26, x + 116, y + 6], fill=(255, 204, 0),
-               width=2)
-        d.line([x + 124, y + 26, x + 116, y + 6], fill=(255, 204, 0),
-               width=2)
-        d.ellipse([x + 112, y + 4, x + 120, y + 12], fill=(255, 204, 0))
+        d.rectangle([x, y, x + 232, y + 56], fill=(150, 110, 50))
+        d.line([x + 60, y + 52, x + 76, y + 10], fill=(60, 40, 20), width=4)
+        d.line([x + 96, y + 52, x + 80, y + 10], fill=(60, 40, 20), width=4)
+        d.line([x + 66, y + 34, x + 90, y + 34], fill=(60, 40, 20), width=3)
+        d.ellipse([x + 72, y + 6, x + 84, y + 18], fill=(255, 204, 0))
+        d.polygon([(x + 100, y + 52), (x + 130, y + 34), (x + 160, y + 52)],
+                  fill=(90, 60, 30))
+        d.rectangle([x, y + 42, x + 232, y + 56], fill=(30, 90, 140))
+        d.line([x + 8, y + 47, x + 60, y + 47, x + 90, y + 50, x + 150,
+                y + 47, x + 224, y + 50], fill=(150, 200, 240), width=2)
+        stag(d, x + 158, y + 4, "14 DEAD")
     elif kind == "roundel":
-        d.ellipse([x + 100, y + 4, x + 132, y + 28],
-                  outline=(255, 0, 0), width=4)
-        d.rectangle([x + 96, y + 13, x + 136, y + 19], fill=(0, 40, 160))
+        d.rectangle([x, y, x + 232, y + 56], fill=(210, 210, 210))
+        d.ellipse([x + 18, y + 8, x + 66, y + 48], outline=(200, 0, 0),
+                  width=5)
+        d.rectangle([x + 8, y + 24, x + 76, y + 32], fill=(0, 40, 160))
+        d.rectangle([x + 100, y + 10, x + 200, y + 52], fill=(200, 0, 0))
+        d.rectangle([x + 100, y + 38, x + 200, y + 52],
+                    fill=(240, 240, 240))
+        d.rectangle([x + 112, y + 18, x + 140, y + 32],
+                    fill=(180, 220, 240))
+        d.rectangle([x + 160, y + 18, x + 188, y + 32],
+                    fill=(180, 220, 240))
+        d.rectangle([x, y + 52, x + 232, y + 56], fill=(60, 60, 60))
     elif kind == "drone":
-        d.ellipse([x + 108, y + 10, x + 124, y + 22], fill=(220, 220, 220))
-        for ox, oy in ((-12, -8), (12, -8), (-12, 8), (12, 8)):
-            d.ellipse([x + 116 + ox - 5, y + 16 + oy - 2,
-                       x + 116 + ox + 5, y + 16 + oy + 2],
+        d.rectangle([x, y, x + 232, y + 56], fill=(96, 104, 122))
+        for bx, bh in ((8, 22), (40, 30), (76, 18), (108, 26), (144, 20),
+                       (176, 28), (208, 16)):
+            d.rectangle([x + bx, y + 56 - bh, x + bx + 28, y + 56],
+                        fill=(50, 54, 64))
+        d.ellipse([x + 48, y + 8, x + 62, y + 20], fill=(200, 200, 200))
+        d.ellipse([x + 54, y + 2, x + 66, y + 12], fill=(220, 220, 220))
+        d.ellipse([x + 168, y + 12, x + 196, y + 26], fill=(220, 220, 220))
+        for ox, oy in ((-16, -8), (16, -8), (-16, 8), (16, 8)):
+            d.ellipse([x + 182 + ox - 7, y + 19 + oy - 2,
+                       x + 182 + ox + 7, y + 19 + oy + 2],
                       fill=(180, 180, 180))
     elif kind == "jet":
-        d.polygon([(x + 96, y + 16), (x + 130, y + 8), (x + 136, y + 16),
-                   (x + 130, y + 24)], fill=(240, 240, 240))
-        d.polygon([(x + 108, y + 16), (x + 118, y + 6), (x + 122, y + 16)],
+        d.rectangle([x, y, x + 232, y + 56], fill=(40, 90, 160))
+        d.ellipse([x + 12, y + 8, x + 52, y + 20], fill=(240, 240, 240))
+        d.ellipse([x + 180, y + 38, x + 224, y + 50], fill=(220, 220, 240))
+        d.polygon([(x + 70, y + 30), (x + 150, y + 18), (x + 168, y + 28),
+                   (x + 150, y + 38)], fill=(230, 230, 230))
+        d.polygon([(x + 96, y + 28), (x + 112, y + 10), (x + 120, y + 28)],
                   fill=(200, 200, 200))
+        d.polygon([(x + 96, y + 32), (x + 112, y + 50), (x + 120, y + 32)],
+                  fill=(200, 200, 200))
+        d.polygon([(x + 150, y + 22), (x + 164, y + 12), (x + 166, y + 26)],
+                  fill=(180, 180, 180))
+        stag(d, x + 8, y + 38, "$622M", fill=(20, 30, 60))
     elif kind == "virus":
-        cx, cy = x + 116, y + 16
-        for ang in range(0, 360, 45):
+        d.rectangle([x, y, x + 232, y + 56], fill=(90, 20, 20))
+        cx, cy = x + 62, y + 28
+        for ang in range(0, 360, 30):
             rad = math.radians(ang)
-            d.line([cx + 7 * math.cos(rad), cy + 7 * math.sin(rad),
-                    cx + 12 * math.cos(rad), cy + 12 * math.sin(rad)],
-                   fill=(255, 120, 120), width=2)
-        d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=(200, 40, 40))
+            d.line([cx + 13 * math.cos(rad), cy + 13 * math.sin(rad),
+                    cx + 20 * math.cos(rad), cy + 20 * math.sin(rad)],
+                   fill=(255, 120, 120), width=3)
+        d.ellipse([cx - 13, cy - 13, cx + 13, cy + 13], fill=(200, 40, 40))
+        for vx, vy, r in ((150, 18, 8), (196, 36, 10)):
+            for ang in range(0, 360, 45):
+                rad = math.radians(ang)
+                d.line([x + vx + r * math.cos(rad),
+                        y + vy + r * math.sin(rad),
+                        x + vx + (r + 6) * math.cos(rad),
+                        y + vy + (r + 6) * math.sin(rad)],
+                       fill=(255, 120, 120), width=2)
+            d.ellipse([x + vx - r, y + vy - r, x + vx + r, y + vy + r],
+                      fill=(200, 40, 40))
+        stag(d, x + 168, y + 4, "12,000", fill=(20, 20, 20))
     elif kind == "warn":
-        d.polygon([(x + 116, y + 5), (x + 130, y + 27), (x + 102, y + 27)],
+        d.rectangle([x, y, x + 232, y + 56], fill=(40, 40, 50))
+        d.polygon([(x + 34, y + 6), (x + 62, y + 50), (x + 6, y + 50)],
                   fill=(255, 204, 0))
-        d.text((x + 113, y + 11), "!", font=EYEBROW, fill=(0, 0, 0))
+        d.text((x + 30, y + 26), "!", font=EYEBROW, fill=(0, 0, 0))
+        d.polygon([(x + 96, y + 16), (x + 108, y + 16), (x + 116, y + 44),
+                   (x + 88, y + 44)], fill=(200, 220, 230))
+        d.rectangle([x + 96, y + 34, x + 108, y + 44], fill=(80, 200, 80))
+        d.polygon([(x + 140, y + 22), (x + 150, y + 22), (x + 156, y + 44),
+                   (x + 134, y + 44)], fill=(200, 220, 230))
+        d.rectangle([x + 138, y + 36, x + 152, y + 44], fill=(80, 200, 80))
+        d.rectangle([x + 176, y + 28, x + 198, y + 52], fill=(90, 140, 60))
+        d.rectangle([x + 202, y + 34, x + 222, y + 52], fill=(120, 90, 40))
+        d.ellipse([x + 180, y + 6, x + 206, y + 20], fill=(180, 220, 180))
+        d.ellipse([x + 196, y + 2, x + 216, y + 14], fill=(200, 230, 200))
     elif kind == "flame":
-        d.ellipse([x + 108, y + 8, x + 124, y + 24], fill=(255, 120, 0))
-        d.polygon([(x + 108, y + 18), (x + 116, y + 4), (x + 124, y + 18)],
+        d.rectangle([x, y, x + 232, y + 56], fill=(50, 30, 20))
+        for tx, th in ((16, 34), (48, 44), (84, 30), (180, 38), (208, 28)):
+            d.rectangle([x + tx, y + 56 - th, x + tx + 14, y + 56],
+                        fill=(20, 16, 12))
+            d.ellipse([x + tx + 4, y + 56 - th - 6, x + tx + 10,
+                       y + 56 - th], fill=(255, 190, 0))
+        d.polygon([(x + 120, y + 52), (x + 136, y + 10), (x + 152, y + 52)],
+                  fill=(255, 120, 0))
+        d.polygon([(x + 128, y + 52), (x + 136, y + 24), (x + 144, y + 52)],
                   fill=(255, 190, 0))
+        d.ellipse([x + 130, y + 2, x + 146, y + 12], fill=(120, 120, 120))
+        d.ellipse([x + 140, y + 6, x + 154, y + 14], fill=(140, 140, 140))
+        stag(d, x + 8, y + 4, "7 INJURED")
     elif kind == "bank":
-        d.polygon([(x + 100, y + 10), (x + 132, y + 10), (x + 116, y + 2)],
+        d.rectangle([x, y, x + 232, y + 56], fill=(18, 26, 46))
+        d.polygon([(x + 12, y + 22), (x + 108, y + 22), (x + 60, y + 8)],
                   fill=(220, 220, 220))
-        for cx in (106, 116, 126):
-            d.rectangle([x + cx - 2, y + 12, x + cx + 2, y + 26],
-                        fill=(220, 220, 220))
+        for cx in (24, 44, 64, 84, 100):
+            d.rectangle([x + cx - 3, y + 24, x + cx + 3, y + 50],
+                        fill=(200, 200, 200))
+        d.rectangle([x + 12, y + 50, x + 108, y + 56], fill=(160, 160, 160))
+        d.line([x + 128, y + 44, x + 156, y + 36, x + 180, y + 40,
+                x + 208, y + 18, x + 226, y + 10], fill=(255, 204, 0),
+               width=3)
+        d.polygon([(x + 226, y + 10), (x + 218, y + 10), (x + 226, y + 18)],
+                  fill=(255, 204, 0))
+        stag(d, x + 150, y + 2, "98.1%", fill=(0, 80, 50))
     elif kind == "pct":
-        d.text((x + 96, y + 4), "%", font=load("DejaVuSerif-Bold.ttf", 22),
-               fill=PAL["red"])
+        d.rectangle([x, y, x + 232, y + 56], fill=(200, 180, 140))
+        d.rectangle([x + 12, y + 30, x + 76, y + 52], fill=(180, 50, 40))
+        d.rectangle([x + 12, y + 10, x + 60, y + 28], fill=(40, 90, 160))
+        d.rectangle([x + 164, y + 30, x + 224, y + 52], fill=(60, 140, 60))
+        d.rectangle([x + 176, y + 10, x + 224, y + 28], fill=(200, 140, 40))
+        for cx in (20, 36, 52, 68):
+            d.line([x + cx, y + 32, x + cx, y + 50], fill=(140, 30, 25),
+                   width=1)
+        d.ellipse([x + 96, y + 6, x + 136, y + 50], fill=WHITE)
+        d.text((x + 102, y + 12), "%",
+               font=load("DejaVuSerif-Bold.ttf", 26), fill=PAL["red"])
 
 
 def heroes(top):
@@ -447,28 +574,27 @@ def mediums(top):
     y = top
     for row in range(3):
         row_items = items[row * 4:(row + 1) * 4]
-        im = Image.new("RGB", (232, 32))
+        im = Image.new("RGB", (232, 56))
         idr = ImageDraw.Draw(im)
         heights = []
+        # body is kept in the item data but not drawn: the reference
+        # format is scene + kicker + headline + source only
         for j, (n, kind, acc, kick, title, body, src, mk) in enumerate(row_items):
             strip(idr, 0, 0, kind, acc)
             x = M + j * (cw + gap)
             sheet.paste(im, (x, y))
-            ky = y + 38
+            ky = y + 62
             disc(x + 8, ky + 7, 8, n, NUM_S)
             pen.text((x + 22, ky), kick, font=KICK_S, fill=PAL["red"])
             tl = wrap(title, MED_T, cw)
             hy = ky + 14
             draw_lines(x, hy, tl, MED_T, PAL["ink"], 14)
-            bl = wrap(body, BODY_S, cw)
-            dy = hy + len(tl) * 14 + 3
-            draw_lines(x, dy, bl, BODY_S, PAL["soft"], 11)
-            sy = dy + len(bl) * 11 + 4
+            sy = hy + len(tl) * 14 + 3
             pen.text((x, sy), "SOURCE: " + src, font=SRC,
                      fill=PAL["soft"])
             mark(x + 120, sy - 1, mk)
             heights.append(sy + 10)
-        y = max(heights) + 8
+        y = max(heights) + 6
     hline(y)
     return y
 
