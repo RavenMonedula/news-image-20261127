@@ -272,8 +272,6 @@ def strip(d, x, y, kind, accent):
     elif kind == "chip":
         d.rectangle([x + 102, y + 8, x + 130, y + 24], fill=WHITE)
         d.rectangle([x + 110, y + 13, x + 122, y + 19], fill=(0, 110, 70))
-        d.line([x + 134, y + 6, x + 150, y + 26], fill=(255, 60, 60),
-               width=3)
     elif kind == "mine":
         d.line([x + 108, y + 26, x + 116, y + 6], fill=(255, 204, 0),
                width=2)
@@ -317,13 +315,9 @@ def strip(d, x, y, kind, accent):
         for cx in (106, 116, 126):
             d.rectangle([x + cx - 2, y + 12, x + cx + 2, y + 26],
                         fill=(220, 220, 220))
-        d.text((x + 140, y + 10), "%", font=EYEBROW, fill=(255, 204, 0))
     elif kind == "pct":
         d.text((x + 96, y + 4), "%", font=load("DejaVuSerif-Bold.ttf", 22),
                fill=PAL["red"])
-        d.line([x + 128, y + 24, x + 148, y + 8], fill=PAL["red"], width=3)
-        d.polygon([(x + 148, y + 8), (x + 140, y + 8), (x + 148, y + 16)],
-                  fill=PAL["red"])
 
 
 def heroes(top):
